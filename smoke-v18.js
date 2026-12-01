@@ -1,7 +1,7 @@
 /* V18: smoke appears ONLY after pointer movement and dissipates naturally. White smoke, gold text only. */
 (()=>{'use strict';
 const hero=document.querySelector('.hero-exact'),canvas=hero?.querySelector('.pointer-smoke');
-if(!hero||!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!hero||!canvas||matchMedia('(max-width: 720px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
 let W=1,H=1,dpr=1,visible=true,running=false,frame=0,lastTime=0,lastSpawn=0,oldX=null,oldY=null;
 const wisps=[],waves=[],imgs=[1,2,3,4].map(i=>{const im=new Image();im.src=`assets/pointer-smoke-${i}.png`;return im});
