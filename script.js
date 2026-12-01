@@ -19,7 +19,10 @@ document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 if(!reduced){
   // Smooth-follow cursor on devices with a precise pointer.
   if(window.matchMedia('(pointer:fine)').matches){const dot=document.querySelector('.cursor-dot');let x=-50,y=-50,cx=-50,cy=-50;window.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dot.style.opacity='1';},{passive:true});function moveCursor(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;dot.style.left=cx+'px';dot.style.top=cy+'px';requestAnimationFrame(moveCursor);}moveCursor();document.querySelectorAll('a,button,.work-card,.photo-tile').forEach(el=>{el.addEventListener('pointerenter',()=>dot.classList.add('active'));el.addEventListener('pointerleave',()=>dot.classList.remove('active'));});}
-  if(window.matchMedia('(min-width: 721px)').matches&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+  if(window.matchMedia('(min-width: 721px)').matches){
+    (window.mrktrDesktopAnimationReady || Promise.resolve(true)).then(ready=>{
+    if(!ready||!window.gsap||!window.ScrollTrigger||!window.matchMedia('(min-width: 721px)').matches)return;
+    gsap.registerPlugin(ScrollTrigger);
     // Staggered hero reveal; no dependency on the loader timeline.
     const hero=gsap.timeline({delay:.45,defaults:{ease:'power3.out'}});
     hero.from('.portrait',{scale:1.16,opacity:.3,duration:1.8}).from('.role-left,.role-right',{y:26,opacity:0,stagger:.13,duration:.9},'-=1.15').from('.signature',{y:35,opacity:0,duration:1.1},'-=.75').from('.hero-bottom > *',{y:35,opacity:0,stagger:.15,duration:.8},'-=.7').from('.scroll-hint',{opacity:0,duration:.8},'-=.4');
@@ -33,6 +36,7 @@ if(!reduced){
     gsap.to('.sun',{scale:1.08,repeat:-1,yoyo:true,duration:2.7,ease:'sine.inOut'});
     // Gentle magnetic tilt on desktop; reset on pointer leave.
     if(window.matchMedia('(pointer:fine)').matches){document.querySelectorAll('.work-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;gsap.to(card,{rotateY:x*5,rotateX:-y*5,duration:.4,overwrite:true,ease:'power2.out'});});card.addEventListener('pointerleave',()=>gsap.to(card,{rotateX:0,rotateY:0,duration:.6,ease:'power2.out'}));});}
+    });
   }
 }
 
