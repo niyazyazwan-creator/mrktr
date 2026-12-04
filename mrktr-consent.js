@@ -17,7 +17,7 @@
  sync();
  window.addEventListener('mrktr-consent-change',sync);
  window.addEventListener('storage',e=>{if(e.key==='mrktr_consent_v1')sync()});
- document.addEventListener('formdata',e=>{const f=e.target;if(!(f instanceof HTMLFormElement)||f.action!=='https://formspree.io/f/mnpdovnz')return;
+ document.addEventListener('formdata',e=>{const f=e.target;if(!(f instanceof HTMLFormElement)||!['https://formspree.io/f/mnpdovnz','https://script.google.com/macros/s/AKfycbznTqXAqrhQmcOWYjykE7MHXZHh8O1F76K2xVh5N1q9PEQ4N25kVgaiWLU7YucblYI/exec'].includes(f.action))return;
  const a=sync(), p=consent();for(const k of [...utms,...ids,'first_landing_page','conversion_page','referrer'])e.formData.delete(k);
  if(!p.analytics)return;for(const [k,v] of Object.entries(a))if(v)e.formData.set(k,v);e.formData.set('conversion_page',path);
  },true);
