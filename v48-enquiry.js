@@ -19,6 +19,7 @@
   payload.delete('website');
   if(payload.get('calling_code')==='other')payload.set('calling_code',payload.get('other_calling_code')||'');
   payload.delete('other_calling_code');
+  if(!String(payload.get('phone')||'').trim()){payload.delete('calling_code');payload.delete('phone');}
   payload.set('form_type','consultation');payload.set('landing_page','Homepage');payload.set('conversion_page',location.pathname);
   btn.disabled=true;if(btnText)btnText.textContent='SENDING…';
   try{
@@ -36,5 +37,5 @@
   }finally{resetButton();}
  });
  const note=form.querySelector('.v48-form-disclaimer');
- if(note)note.textContent='Your enquiry is sent securely and saved privately. Your email app will not open.';
+ if(note)note.textContent='I reply personally within 1 working day, usually with a few questions or a time for a short call.';
 })();

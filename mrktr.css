@@ -938,7 +938,7 @@ body.exact-mode .hero-exact .premium-nav-links a{font-size:clamp(28px,4.9vw,74px
 .v48-field select{padding-right:35px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4AF37' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
 .v48-field select option{background:#141414;color:#f6f6f6}
 .v48-field input:focus,.v48-field select:focus{border-color:#D4AF37;background:rgba(255,255,255,.065);box-shadow:0 0 0 3px rgba(212,175,55,.10)}
-.v48-field input:invalid:not(:placeholder-shown):not(:focus){border-color:#75614a}
+.v48-field input:user-invalid:not(:focus),.v48-field select:user-invalid:not(:focus),.v48-field textarea:user-invalid:not(:focus){border-color:#75614a}.v48-field-wide{grid-column:1/-1}.v48-field textarea{display:block;width:100%;min-height:120px;padding:16px 18px;border:1px solid #43413d;border-radius:12px;background:rgba(255,255,255,.035);color:#f4f3ef;font:500 15px/1.5 'DM Sans',sans-serif;outline:none;resize:vertical;box-sizing:border-box;transition:border-color .24s,box-shadow .24s,background .24s}.v48-field textarea::placeholder{color:#96938c;opacity:1;font-weight:400}.v48-field textarea:focus{border-color:#D4AF37;background:rgba(255,255,255,.065);box-shadow:0 0 0 3px rgba(212,175,55,.10)}
 .v48-phone-row{display:grid;grid-template-columns:minmax(115px,1fr) minmax(120px,1.15fr);gap:9px;min-width:0}
 .v48-phone-row select{padding-left:12px;padding-right:26px;font-size:11px;background-position:right 8px center}
 .v48-phone-row input{padding:0 10px!important}

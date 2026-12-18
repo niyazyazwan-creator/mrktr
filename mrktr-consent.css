@@ -1,1 +1,25 @@
 #mrktr-consent{position:fixed;z-index:2147483000;bottom:16px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));box-sizing:border-box;background:#090909;color:#fff;border:1px solid #555;border-radius:12px;padding:18px;font:14px/1.5 Inter,Arial,sans-serif;box-shadow:0 8px 40px #0008;text-align:left}#mrktr-consent[hidden],#mrktr-consent [hidden]{display:none!important}#mrktr-consent p{color:#c3c4bf;margin:8px 0 12px}#mrktr-consent .mc-actions{display:flex;gap:8px;flex-wrap:wrap}#mrktr-consent button{font:inherit;cursor:pointer;background:#171717;color:#fff;border:1px solid #d4af37;border-radius:6px;padding:9px 12px}#mrktr-consent .mc-options{display:flex;gap:16px;margin-bottom:12px}.mrktr-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:12px;font:12px/1.5 Inter,Arial,sans-serif}.mrktr-legal a,.mrktr-legal button,.mrktr-privacy-note a{color:inherit;text-decoration:underline}.mrktr-legal button{background:none;border:0;font:inherit;cursor:pointer;padding:0}.mrktr-privacy-note{font-size:12px;line-height:1.5;margin:8px 0}
+/* P0 2026-12-18: floating contact, cookie banner and fixed header on phones. Additive only. */
+.mrktr-contact-float{transition:opacity .2s ease,visibility .2s ease,transform .2s ease}
+html.mc-open .mrktr-contact-float,html.mc-open .talk-launch{opacity:0;visibility:hidden}
+.mrktr-topfade{display:none}
+@media(max-width:767px){
+ /* one floating contact action (WhatsApp) plus call; the Talk pill stays on larger screens */
+ .talk-launch{display:none!important}
+ html.mrktr-float-hide .mrktr-contact-float{opacity:0;visibility:hidden;transform:translateY(12px)}
+ /* room under the last line of every page, so nothing fixed sits on top of it */
+ .mrktr-legal{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ /* compact cookie banner: stays below the hero call to action */
+ #mrktr-consent{bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);padding:12px 14px;font-size:13px;line-height:1.4;border-radius:10px}
+ #mrktr-consent p{margin:4px 0 10px}
+ #mrktr-consent .mc-actions{gap:6px}
+ #mrktr-consent button{padding:8px 11px;white-space:nowrap}
+ #mrktr-consent [data-choice=manage]{border-color:transparent;background:none;text-decoration:underline;padding:8px 6px}
+ /* fixed homepage header: solid, blurred backing so page text never shows through */
+ .v52-home-shortcut{background:rgba(9,9,9,.92)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ .v50-menu-trigger{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ .mrktr-topfade{display:block;position:fixed;left:0;right:0;top:0;height:88px;z-index:2147482980;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:linear-gradient(#090909 0%,rgba(9,9,9,.82) 62%,rgba(9,9,9,0) 100%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+ html.mrktr-scrolled .mrktr-topfade{opacity:1}
+}
