@@ -23,3 +23,38 @@ html.mc-open .mrktr-contact-float,html.mc-open .talk-launch{opacity:0;visibility
   -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
  html.mrktr-scrolled .mrktr-topfade{opacity:1}
 }
+/* P1 2026-12-19: the cookie banner is a slim full-width bar on every screen size. While it is open the page gets the
+   same room at the bottom (--mc-h, set by mrktr-consent.js), so the last content of a page can always scroll clear of it. */
+#mrktr-consent{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;border:0;border-top:1px solid #303033;border-radius:0;box-shadow:0 -10px 30px rgba(0,0,0,.45);
+ padding:12px max(24px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));
+ display:flex;flex-wrap:wrap;align-items:center;column-gap:20px;row-gap:8px;font-size:13px;line-height:1.45}
+#mrktr-consent strong{font-weight:600;white-space:nowrap}
+#mrktr-consent p{margin:0;flex:1 1 300px}
+#mrktr-consent .mc-options{flex-basis:100%;margin:0}
+#mrktr-consent .mc-actions{gap:8px;flex-wrap:nowrap}
+#mrktr-consent button{padding:8px 14px;white-space:nowrap}
+#mrktr-consent [data-choice=manage]{border-color:transparent;background:none;text-decoration:underline;padding:8px 6px}
+html.mc-open body{padding-bottom:var(--mc-h,0px)}
+html.mc-open{scroll-padding-bottom:var(--mc-h,0px)}
+#mrktr-consent button span{pointer-events:none}
+#mrktr-consent .mc-short{display:none}
+@media(max-width:767px){
+ /* phones: one row (label + Accept / Reject / Manage), about 52px tall */
+ #mrktr-consent{width:100%;border-radius:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));column-gap:8px;row-gap:6px;font-size:12.5px;line-height:1.3;flex-wrap:nowrap}
+ #mrktr-consent:has(.mc-options:not([hidden])){flex-wrap:wrap}
+ #mrktr-consent strong,#mrktr-consent .mc-long{display:none}
+ #mrktr-consent .mc-short{display:inline}
+ #mrktr-consent p{flex:1 1 0;min-width:0}
+ #mrktr-consent .mc-actions{gap:6px;margin-left:auto}
+ #mrktr-consent button{padding:8px 11px;min-height:36px}
+ #mrktr-consent [data-choice=manage]{padding:8px 2px}
+}
+@media(max-width:767px){
+ /* service pages: a little less empty space above the hero, so both hero buttons sit above the cookie bar on small phones */
+ body:has(section.hero) header:first-of-type{padding-top:12px;padding-bottom:8px}
+ section.hero{padding-top:8px}
+ /* phones: heading, one-line promise and both buttons first; the longer intro paragraph follows right after the buttons */
+ section.hero>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+ section.hero>div:first-child>a.btn{order:1}
+ section.hero>div:first-child>p:last-of-type{order:2;margin-top:18px}
+}
