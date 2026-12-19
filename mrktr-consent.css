@@ -58,3 +58,9 @@ html.mc-open{scroll-padding-bottom:var(--mc-h,0px)}
  section.hero>div:first-child>a.btn{order:1}
  section.hero>div:first-child>p:last-of-type{order:2;margin-top:18px}
 }
+/* P1 2026-12-19: homepage hero sub-line (Dubai audience + enquiry link), inside the existing role label */
+body.exact-mode .hero-exact .v48-home-role .p1-home-sub{display:block;margin-top:10px;font:400 13px/1.5 Inter,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#C3C4BF}
+body.exact-mode .hero-exact .v48-home-role .p1-home-sub a{color:#D4AF37;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(212,175,55,.55);white-space:nowrap;pointer-events:auto}
+body.exact-mode .hero-exact .v48-home-role .p1-home-sub a:hover,body.exact-mode .hero-exact .v48-home-role .p1-home-sub a:focus-visible{border-bottom-color:#D4AF37}
+@media(max-width:720px){body.exact-mode .hero-exact .v48-home-role .p1-home-sub{font-size:12.5px;margin-top:8px}}
+@media(min-width:721px){html.mc-open body.exact-mode .hero-exact .v48-home-role{translate:0 calc(-1 * var(--mc-h,0px))}}

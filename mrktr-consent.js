@@ -50,3 +50,7 @@
  }
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
+// P1 2026-12-19: links like /#contact land exactly on the section, even when images above it finish loading after the jump.
+(()=>{let moved=false;const stop=()=>{moved=true};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,stop,{passive:true,once:true}));
+ addEventListener('load',()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;
+  [300,1200].forEach(ms=>setTimeout(()=>{const t=document.getElementById(id);if(moved||!t)return;const top=t.getBoundingClientRect().top;if(Math.abs(top)>24)scrollTo({top:scrollY+top,behavior:'instant'})},ms))})})();
