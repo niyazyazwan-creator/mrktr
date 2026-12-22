@@ -34,3 +34,13 @@
 /lab/lego/ /lab/lego-marketing-strategies/ 301
 /lab/utm /lab/utm-builder-guide/ 301
 /lab/utm/ /lab/utm-builder-guide/ 301
+# No photography page: old and legacy addresses go to the homepage (22 Dec 2026)
+/photography / 301
+/photography/ / 301
+/photography.html / 301
+/through-my-lens / 301
+/through-my-lens/ / 301
+/analogue-room / 301
+/analogue-room/ / 301
+/links /#contact 301
+/links/ /#contact 301

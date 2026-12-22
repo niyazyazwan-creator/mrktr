@@ -23,5 +23,6 @@
 
 ## Optional
 
-- [Photography | The Analogue Room](https://niyazmrktr.com/photography): Photography portfolio.
+- [MRKTR Lab](https://niyazmrktr.com/lab/): Free marketing guides and toolkits.
+- [Instagram @niyazmarketer](https://www.instagram.com/niyazmarketer/): Official marketing Instagram.
 - [Sitemap](https://niyazmrktr.com/sitemap.xml): Published page URLs.

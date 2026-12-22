@@ -1,0 +1,44 @@
+/* MRKTR theme layer (22 Dec 2026). Loaded last on every page so the website matches MRKTR Intelligence. Roll back: remove the mrktr-theme.css <link> from the pages (or empty this file). */
+:root{
+  --m-bg:#080808; --m-ink:#f1f1ef; --m-silver:#c3c4bf; --m-muted:#92938e; --m-gold:#d4af37; --m-line:#262626;
+  --m-r-ctl:8px; --m-r-card:14px;
+  --m-glass:rgba(20,20,20,.52); --m-glass-hover:rgba(28,28,28,.6); --m-edge:rgba(255,255,255,.085); --m-edge-strong:rgba(255,255,255,.14);
+  --m-blur:blur(20px) saturate(150%); --m-shadow:0 18px 40px -18px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.35);
+  --m-sheen:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 42%,rgba(212,175,55,.05) 100%);
+  --m-btn:linear-gradient(180deg,#d9dad5,#a9aaa5); --m-btn-hover:linear-gradient(180deg,#e8c95a,#c39b22);
+}
+/* 1. Type: Inter everywhere. The only exception: the italic serif accent word in headings (h* em) and the signature. */
+html body,html body :not(em):not(.signature):not(svg):not(svg *){font-family:Inter,Arial,sans-serif!important}
+body{background-color:var(--m-bg)}
+h1,h2{font-weight:500!important;letter-spacing:-.055em!important;line-height:1.04!important;color:var(--m-ink)}
+h3{font-weight:600!important;letter-spacing:-.025em!important}
+h1 em,h2 em,h3 em{font-weight:400;letter-spacing:-.03em}
+p{color:var(--m-silver)}
+.eyebrow{font-size:11px!important;letter-spacing:.22em!important;font-weight:500!important}
+/* 2. Buttons: Intelligence primary (silver, gold on hover) and glass secondary. */
+.btn,.enquiry button,.v48-form button[type=submit]{border-radius:var(--m-r-ctl)!important;font-weight:600!important;letter-spacing:-.01em;transition:background .2s,border-color .2s,transform .2s}
+.btn:not(.secondary),.enquiry button{background:var(--m-btn)!important;color:#090909!important;border:1px solid rgba(255,255,255,.25)!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
+.btn:not(.secondary):hover,.enquiry button:hover{background:var(--m-btn-hover)!important}
+.btn.secondary{background:var(--m-glass)!important;border:1px solid var(--m-edge-strong)!important;color:var(--m-ink)!important;-webkit-backdrop-filter:var(--m-blur);backdrop-filter:var(--m-blur)}
+.btn.secondary:hover{border-color:var(--m-gold)!important;color:var(--m-gold)!important}
+/* 3. Cards: glass, 14px corners, soft sheen. */
+.tile,.lab-card,.card{border-radius:var(--m-r-card)!important;border:1px solid var(--m-edge)!important;background:var(--m-sheen),var(--m-glass)!important;-webkit-backdrop-filter:var(--m-blur);backdrop-filter:var(--m-blur);box-shadow:var(--m-shadow)}
+.portrait{border-radius:var(--m-r-card)!important}
+/* 4. Forms: Intelligence fields. */
+.enquiry input,.enquiry select,.enquiry textarea,.v48-form input,.v48-form select,.v48-form textarea{background:#111!important;border:1px solid var(--m-line)!important;border-radius:var(--m-r-ctl)!important;color:var(--m-ink)!important}
+.enquiry input:focus,.enquiry select:focus,.enquiry textarea:focus,.v48-form input:focus,.v48-form select:focus,.v48-form textarea:focus{outline:2px solid var(--m-gold)!important;outline-offset:2px;border-color:transparent!important}
+/* 5. Header nav (service pages): Lab's gold underline, 44px tap height on phones. */
+header nav a{position:relative;font-weight:500}
+header nav a:hover{color:var(--m-gold)}
+@media(max-width:700px){header nav a{display:inline-flex;align-items:center;min-height:44px}}
+/* 6. FAQ rows and section lines */
+section{border-bottom-color:var(--m-line)!important}
+details{border-bottom-color:var(--m-line)!important}
+/* 7. Floating contact + Talk to Niyaz: glass (WhatsApp keeps its green so people recognise it). */
+.mrktr-contact-call,.talk-launch,.talk-panel{background:var(--m-glass)!important;border:1px solid var(--m-edge-strong)!important;-webkit-backdrop-filter:var(--m-blur);backdrop-filter:var(--m-blur)}
+/* 8. Homepage: scroll progress line in gold (was lime #d4ff48, off-palette); enquiry submit matches the primary button. */
+.progress{background:var(--m-gold)!important}
+.v48-submit{background:var(--m-btn)!important;color:#090909!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:var(--m-r-ctl)!important}
+.v48-submit:hover{background:var(--m-btn-hover)!important}
+/* 9. Italic accent words keep the serif on every page (thank-you, homepage, Analogue headings). */
+h1 em,h2 em,h3 em{font-family:Georgia,'Times New Roman',serif!important}
