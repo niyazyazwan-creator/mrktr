@@ -42,3 +42,8 @@ details{border-bottom-color:var(--m-line)!important}
 .v48-submit:hover{background:var(--m-btn-hover)!important}
 /* 9. Italic accent words keep the serif on every page (thank-you, homepage, Analogue headings). */
 h1 em,h2 em,h3 em{font-family:Georgia,'Times New Roman',serif!important}
+/* 10. Neumorphism (same values as Intelligence): fields sit pressed in, buttons sit softly raised and press in when tapped. */
+:root{--m-neo-out:-3px -3px 8px rgba(255,255,255,.03),4px 4px 12px rgba(0,0,0,.55);--m-neo-in:inset 2px 2px 6px rgba(0,0,0,.55),inset -2px -2px 6px rgba(255,255,255,.035)}
+.enquiry input,.enquiry select,.enquiry textarea,.v48-form input,.v48-form select,.v48-form textarea{background:linear-gradient(145deg,#0d0d0d,#141414)!important;box-shadow:var(--m-neo-in)!important}
+.btn,.enquiry button,.v48-submit,.mrktr-contact-call,.talk-launch{box-shadow:var(--m-neo-out)!important}
+.btn:active,.enquiry button:active,.v48-submit:active,.mrktr-contact-call:active,.talk-launch:active{box-shadow:var(--m-neo-in)!important;transform:translateY(1px)}
