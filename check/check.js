@@ -1,7 +1,10 @@
 // The client's page. It stands alone: no login, no tracking, nothing saved. The words before ":" are what the audit reads.
 (()=>{
  const $=id=>document.getElementById(id),day=/^\d{4}-\d{2}-\d{2}$/;let d;
- try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!day.test(d.f)||!day.test(d.t)||Number.isNaN(Date.parse(d.f))||Number.isNaN(Date.parse(d.t)))throw 0}
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],word=s=>decodeURIComponent(s.replace(/-/g,' ')),full=s=>{const m=/^(\d{1,2})([A-Z][a-z]{2})(\d{2})$/.exec(s||''),k=m?MON.indexOf(m[2])+1:0;return k?`20${m[3]}-${String(k).padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+ // Today's links can be read: #Example-Gym/1Sep26/30Nov26. The first links were one long code, and they still work.
+ const read=h=>{const [n,f,t,...more]=h.split('/');return {n:word(n),f:full(f),t:full(t),c:more.find(x=>/^[A-Z]{3}$/.test(x)),g:more.includes('g'),q:more.filter(x=>x.startsWith('q-')).map(x=>word(x.slice(2)))}};
+ try{const h=location.hash.slice(1);d=h.includes('/')?read(h):JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!day.test(d.f)||!day.test(d.t)||Number.isNaN(Date.parse(d.f))||Number.isNaN(Date.parse(d.t)))throw 0}
  catch{$('dates').textContent='This link is not complete. Please ask for a new one.';return}
  const clean=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n),name=clean(d.n,80),cur=/^[A-Z]{3}$/.test(d.c)?d.c:'',doubts=(Array.isArray(d.q)?d.q:[]).slice(0,3).map(x=>clean(x,60).replace(/"/g,'')).filter(Boolean),nice=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),dates=`${nice(d.f)} to ${nice(d.t)}`,NO='I don’t know';
  // kind: text, number, one (choose one), many (choose all that fit)
