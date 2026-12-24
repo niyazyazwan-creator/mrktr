@@ -1,40 +1,44 @@
-// The client's page. It stands alone: no login, no tracking, nothing saved. The words before ":" are what the audit reads.
+// The client's page. One link per client, for all their ads. It stands alone: no login, no tracking, nothing saved. The words before ":" are what the audit reads.
 (()=>{
- const $=id=>document.getElementById(id),day=/^\d{4}-\d{2}-\d{2}$/;let d;
- const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],word=s=>decodeURIComponent(s.replace(/-/g,' ')),full=s=>{const m=/^(\d{1,2})([A-Z][a-z]{2})(\d{2})$/.exec(s||''),k=m?MON.indexOf(m[2])+1:0;return k?`20${m[3]}-${String(k).padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
- // Today's links can be read: #Example-Gym/1Sep26/30Nov26. The first links were one long code, and they still work.
- const read=h=>{const [n,f,t,...more]=h.split('/');return {n:word(n),f:full(f),t:full(t),c:more.find(x=>/^[A-Z]{3}$/.test(x)),g:more.includes('g'),q:more.filter(x=>x.startsWith('q-')).map(x=>word(x.slice(2)))}};
- try{const h=location.hash.slice(1);d=h.includes('/')?read(h):JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!day.test(d.f)||!day.test(d.t)||Number.isNaN(Date.parse(d.f))||Number.isNaN(Date.parse(d.t)))throw 0}
+ const $=id=>document.getElementById(id),day=/^\d{4}-\d{2}-\d{2}$/,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],two=n=>String(n).padStart(2,'0');let d;
+ // The link: #Sep-Nov26 for whole months, #1Dec-24Dec26 for other dates. Names of unclear conversions can follow after "/". The first links were one long code, and they still work.
+ const word=s=>decodeURIComponent(s.replace(/-/g,' ')),read=h=>{const [w,...q]=h.split('/'),m=/^(\d{1,2})?([A-Z][a-z]{2})(\d{2})?(?:-(\d{1,2})?([A-Z][a-z]{2})(\d{2}))?$/.exec(w);if(!m||(!m[3]&&!m[6]))return {};
+  const y1=2000+Number(m[3]||m[6]),y2=2000+Number(m[6]||m[3]),a=MON.indexOf(m[2])+1,b=m[5]?MON.indexOf(m[5])+1:a,last=new Date(Date.UTC(y2,b,0)).getUTCDate(),from=m[1]||1,to=m[5]?m[4]||last:m[1]||last;
+  return a&&b&&to<=last&&from<=new Date(Date.UTC(y1,a,0)).getUTCDate()?{f:`${y1}-${two(a)}-${two(from)}`,t:`${y2}-${two(b)}-${two(to)}`,q:q.map(word)}:{}};
+ try{const h=location.hash.slice(1);d=h.startsWith('eyJ')?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))):read(h);if(!day.test(d.f)||!day.test(d.t)||d.f>d.t||Number.isNaN(Date.parse(d.f))||Number.isNaN(Date.parse(d.t)))throw 0}
  catch{$('dates').textContent='This link is not complete. Please ask for a new one.';return}
- const clean=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n),name=clean(d.n,80),cur=/^[A-Z]{3}$/.test(d.c)?d.c:'',doubts=(Array.isArray(d.q)?d.q:[]).slice(0,3).map(x=>clean(x,60).replace(/"/g,'')).filter(Boolean),nice=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),dates=`${nice(d.f)} to ${nice(d.t)}`,NO='I don’t know';
- // kind: text, number, one (choose one), many (choose all that fit)
- const PARTS=[
-  ['Your business',[
-   ['We sell','What do you sell, and to whom?','text','e.g. Villa and sofa cleaning for homes'],
-   ['Areas','Which areas do you serve?','text','e.g. Dubai and Sharjah only'],
-   ['Not offered','What do people ask for that you do NOT offer?','text','e.g. free visits, office cleaning, jobs'],
-   ...(d.g?[['Brand names','How do people write your brand name?','text','All spellings, with commas']]:[]),
-   ['Main goal','What do you want most from your ads?','one',['Messages, calls or forms','Online sales','Bookings','Visits to my place','App installs','To be known']]]],
-  ['Your enquiries',[
-   ['Contact','How do customers contact you?','many',['Website form','WhatsApp','Phone call','Online shop','Visit']],
-   ['New enquiries','About how many new enquiries or orders did you get?','number','e.g. 60',`From ${dates}. From everywhere, not only from ads.`],
-   ['Became customers','How many of them became paying customers?','number','e.g. 12','The same dates. A good estimate is fine.'],
-   ['Reply time','How fast do you usually answer?','one',['Within 1 hour','The same day','The next day','Later']],
-   ['Saved in','Where do you save them?','one',['Excel or Google Sheet','CRM','Only in WhatsApp or email','Nowhere']],
-   ...doubts.map(q=>[`Real result? "${q}"`,`“${q}”: when somebody does this, is it a real enquiry or sale for you?`,'one',['Yes','No',NO]])]],
-  ['Money and changes',[
-   ['Customer worth',`What does one customer usually pay you${cur?`, in ${cur}`:''}?`,'number','e.g. 1200','The average is enough.'],
-   ['Most per enquiry',`What is the most you want to pay for one enquiry or order${cur?`, in ${cur}`:''}?`,'number','e.g. 80'],
-   ['Changed','Did anything change in these dates?','many',['Website','Phone or WhatsApp number','Offer or price','Nothing'],'','When? (optional)']]]];
- const make=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},all=[];let n=0;
- for(const [title,list] of PARTS){$('questions').append(make('h2',title));for(const [key,q,kind,hint,note,when] of list){
-  const f=make('fieldset'),id='q'+(++n);f.append(make('legend',`${n}. ${q}`));if(note||kind==='many')f.append(make('p',note||'Choose all that fit.'));
-  if(kind==='text'||kind==='number'){const i=make('input');i.type='text';i.id=id;i.placeholder=hint;i.maxLength=kind==='number'?9:200;i.setAttribute('aria-label',q);if(kind==='number'){i.inputMode='numeric';i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'')}}f.append(i);all.push([key,()=>clean(i.value,200)&&(kind==='number'&&cur&&/worth|Most/.test(key)?cur+' ':'')+clean(i.value,200),f])}
-  else{const o=make('div','','opts'),boxes=[];for(const v of hint){const l=make('label'),i=make('input');i.type=kind==='one'?'radio':'checkbox';i.name=id;i.value=v;i.onchange=()=>{if(kind==='many'&&i.checked)for(const b of boxes)if(b!==i&&(b.value==='Nothing')!==(v==='Nothing'))b.checked=false};l.append(i,make('span',v));o.append(l);boxes.push(i)}f.append(o);let w=null;if(when){w=make('input','','more');w.type='text';w.maxLength=80;w.placeholder=when;w.setAttribute('aria-label','When did it change?');f.append(w)}
-   all.push([key,()=>{const p=boxes.filter(b=>b.checked).map(b=>b.value),t=w?clean(w.value,80):'';return p.length?p.join(', ')+(t&&p[0]!=='Nothing'?` (${t})`:''):''},f])}
-  $('questions').append(f)}}
- $('title').textContent=name?`${name}: a few quick questions`:'A few quick questions';$('dates').textContent=`About ${dates}. ${n} questions, about 3 minutes. Skip what you do not know.`;$('form').hidden=false;$('form').oninput=()=>{$('say').textContent=''};
- const text=()=>{const l=all.map(([k,get])=>[k,get()]).filter(([,v])=>v&&v!==NO);if(!l.length){$('say').textContent='Please answer at least one question.';return null}return [`MRKTR check: ${name||'-'}`,`Dates: ${d.f} to ${d.t}`,...l.map(([k,v])=>`${k}: ${v}`)].join('\n')};
+ const clean=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n),doubts=(Array.isArray(d.q)?d.q:[]).slice(0,3).map(x=>clean(x,60).replace(/"/g,'')).filter(Boolean),nice=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),dates=`${nice(d.f)} to ${nice(d.t)}`,NO='I don’t know';
+ const MONEY=['AED','SAR','QAR','KWD','BHD','OMR','INR','PKR','EGP','USD','EUR','GBP'];if(/^[A-Z]{3}$/.test(d.c)&&!MONEY.includes(d.c))MONEY.unshift(d.c);
+ const SOURCES=[['Paid ads',['Facebook or Instagram ads','Google Ads','YouTube ads','TikTok ads','Snapchat ads','LinkedIn ads','Other online ads']],['Online, without ads',['Google search (not ads)','Google Maps','Social media posts','Influencers','WhatsApp or SMS messages','Email','ChatGPT or other AI','Listing sites and apps']],['Offline',['Referrals','Returning customers','Walk-in','Events','Flyers and banners','Radio TV or newspaper','Sales calls']]];
+ // One card is one question. A card can hold a few small fields. Field: name in the answer, kind, label, then the hint or the choices.
+ const CARDS=[
+  ['Your business','',[['Name','text','Business name','e.g. Example Gym'],['Website','text','Website or Instagram page','e.g. examplegym.com or @examplegym']]],
+  ['What service or product do you offer?','',[['We offer','text','Services or products, and who they are for','e.g. Gym membership and personal training for women'],['Areas','text','Areas you serve','e.g. JLT and Dubai Marina']]],
+  ['Which enquiries are a waste of your time?','People who contact you but never become customers.',[['Not useful','text','','e.g. job seekers, people who want it free, other cities']]],
+  ['What do you want from your ads?','Choose all that fit.',[['Main goal','many','',['Messages, calls or forms','Bookings','Online sales','Visits to my place','App installs','More people know my brand'],'Something else']]],
+  ['How do customers contact you?','Choose all that fit.',[['Contact','many','',['WhatsApp','Phone call','Website form','Form inside the ad','Instagram message','Facebook message','Live chat','Email','Online booking','Online shop','Visit'],'Something else']]],
+  ['Where do your enquiries come from now?','Choose all that fit, then about how much comes from each. A good guess is fine.',[['Sources','share','',SOURCES]]],
+  [`How many people contacted you from ${dates}?`,'From everywhere, not only from ads. A good guess is fine.',[['New enquiries','number','New enquiries or orders','e.g. 60'],['Became customers','number','How many of them became paying customers','e.g. 12']]],
+  ['How fast do you usually answer?','',[['Reply time','one','',['Within 1 hour','The same day','The next day','Later']]]],
+  ['About money','Only for this check. Skip what you do not want to share.',[['Ad budget','money','Ad budget per month now, all platforms together','e.g. 5000'],['Customer worth','money','What one customer usually pays you','e.g. 1500'],['Most per enquiry','money','The most you want to pay for one enquiry','e.g. 80']]],
+  ...doubts.map(q=>[`“${q}”: when somebody does this, is it a real enquiry or sale for you?`,'',[[`Real result? "${q}"`,'one','',['Yes','No',NO]]]]),
+  ['Did anything change in these dates?','',[['Changed','many','',['Nothing','Website','Phone or WhatsApp number','Offer or price'],'Something else']]]];
+ const make=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},all=[],money=[];let n=0,k=0;
+ const input=(label,hint,max,digits)=>{const i=make('input');i.type='text';i.placeholder=hint;i.maxLength=max;i.setAttribute('aria-label',label);if(digits){i.inputMode='numeric';i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'')}}return i};
+ const pick=(type,name,v)=>{const l=make('label'),i=make('input');i.type=type;i.name=name;i.value=v;l.append(i,make('span',v));return [l,i]};
+ for(const [q,note,fields] of CARDS){const f=make('fieldset');f.append(make('legend',`${++n}. ${q}`));if(note)f.append(make('p',note));
+  for(const [key,kind,label,opts,other] of fields){const id='f'+(++k),say=label||q;
+   if(label)f.append(make('b',label,'lab'));
+   if(kind==='text'||kind==='number'){const i=input(say,opts,kind==='number'?9:200,kind==='number');f.append(i);all.push([key,()=>clean(i.value,200)])}
+   else if(kind==='money'){const i=input(say,opts,9,true),s=make('select'),r=make('div','','money');s.setAttribute('aria-label','Currency');for(const m of MONEY){const o=make('option',m);o.value=m;s.append(o)}s.value=MONEY.includes(d.c)?d.c:'AED';s.onchange=()=>{for(const x of money)x.value=s.value};money.push(s);r.append(s,i);f.append(r);all.push([key,()=>i.value?`${s.value} ${i.value}`:''])}
+   else if(kind==='share'){const rows=make('div','','shares'),sum=make('p','','sum'),chosen=new Map(),count=()=>{const t=[...chosen.values()].reduce((x,r)=>x+Number(r.s.value),0);sum.textContent=t?`Together: ${t}%${t>100?'. That is more than 100%.':''}`:''};
+    for(const [group,list] of opts){f.append(make('b',group,'lab'));const o=make('div','','opts');for(const v of list){const [l,i]=pick('checkbox',id,v);i.onchange=()=>{if(!i.checked){chosen.get(v)?.r.remove();chosen.delete(v)}else{const r=make('div','','share'),s=make('select');s.setAttribute('aria-label',`${v}, how much`);for(const p of ['',5,10,20,30,40,50,60,70,80,90,100]){const x=make('option',p?p+'%':'How much?');x.value=p;s.append(x)}s.onchange=count;r.append(make('span',v),s);rows.append(r);chosen.set(v,{r,s})}count()};o.append(l)}f.append(o)}
+    const more=input('Other sources','Another source? (optional)',80);more.className='more';f.append(more,rows,sum);all.push([key,()=>[...[...chosen].map(([v,{s}])=>v+(s.value?` ${s.value}%`:'')),...(clean(more.value,80)?[`Other (${clean(more.value,80)})`]:[])].join(', ')])}
+   else{const o=make('div','','opts'),boxes=[];for(const v of opts){const [l,i]=pick(kind==='one'?'radio':'checkbox',id,v);i.onchange=()=>{if(kind==='many'&&i.checked)for(const b of boxes)if(b!==i&&(b.value==='Nothing')!==(v==='Nothing'))b.checked=false};o.append(l);boxes.push(i)}f.append(o);let w=null;if(other){w=input(`${q} ${other}`,key==='Changed'?'What, and when? (optional)':`${other}? (optional)`,80);w.className='more';f.append(w)}
+    all.push([key,()=>{const p=boxes.filter(b=>b.checked).map(b=>b.value),t=w?clean(w.value,80):'';if(t&&p[0]!=='Nothing')p.push(`Other (${t})`);return p.join(', ')}])}}
+  $('questions').append(f)}
+ $('dates').textContent=`${n} questions, about 3 minutes. Skip what you do not know.`;$('form').hidden=false;$('form').oninput=()=>{$('say').textContent=''};
+ const text=()=>{const l=all.map(([k,get])=>[k,get()]).filter(([,v])=>v&&v!==NO);if(!l.length){$('say').textContent='Please answer at least one question.';return null}const name=l.find(([k])=>k==='Name')?.[1]||clean(d.n,80)||'-';return [`MRKTR check: ${name}`,`Dates: ${d.f} to ${d.t}`,...l.filter(([k])=>k!=='Name').map(([k,v])=>`${k}: ${v}`)].join('\n')};
  $('form').onsubmit=e=>{e.preventDefault();const t=text();if(t)location.href='https://wa.me/?text='+encodeURIComponent(t)};
  $('copy').onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);$('say').textContent='Copied. Now paste it in our chat.'}catch{$('say').textContent='Copying did not work. Please use the WhatsApp button.'}};
 })();
