@@ -21,6 +21,7 @@
   [`Your enquiries, ${dates}`,'',[['New enquiries','number','How many people contacted you?',''],['Became customers','number','How many became customers?','']]],
   ['How fast do you answer?','',[['Reply time','one','',['Within 1 hour','The same day','The next day','Later']]]],
   ['Money','',[['Ad budget','money','Ad budget per month',''],['Customer worth','money','What one customer usually pays','']]],
+  ['Which of these accounts do you have?','Just tap. Please do not send any password.',[['Tools','many','',['Google Analytics (GA4)','Google Tag Manager','Google Search Console','Meta Events Manager (Pixel)','None of these','Not sure']]]],
   ...doubts.map(q=>[`“${q}”: is this a real enquiry or sale for you?`,'',[[`Real result? "${q}"`,'one','',['Yes','No',NO]]]]),
   ['Did anything change in these dates?','',[['Changed','text','','e.g. new website in October']]]];
  const make=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},all=[],money=[];let n=0,k=0;
