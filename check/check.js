@@ -7,22 +7,22 @@
   return a&&b&&to<=last&&from<=new Date(Date.UTC(y1,a,0)).getUTCDate()?{f:`${y1}-${two(a)}-${two(from)}`,t:`${y2}-${two(b)}-${two(to)}`,q:q.map(word)}:{}};
  try{const h=location.hash.slice(1);d=h.startsWith('eyJ')?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))):read(h);if(!day.test(d.f)||!day.test(d.t)||d.f>d.t||Number.isNaN(Date.parse(d.f))||Number.isNaN(Date.parse(d.t)))throw 0}
  catch{$('dates').textContent='This link is not complete. Please ask for a new one.';return}
- const clean=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n),doubts=(Array.isArray(d.q)?d.q:[]).slice(0,3).map(x=>clean(x,60).replace(/"/g,'')).filter(Boolean),nice=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),dates=`${nice(d.f)} to ${nice(d.t)}`,NO='I don’t know';
+ const clean=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n),doubts=(Array.isArray(d.q)?d.q:[]).slice(0,3).map(x=>clean(x,60).replace(/"/g,'')).filter(Boolean),nice=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),dates=`${d.f.slice(0,4)===d.t.slice(0,4)?nice(d.f).slice(0,-5):nice(d.f)} to ${nice(d.t)}`,NO='I don’t know';
  const MONEY=['AED','SAR','QAR','KWD','BHD','OMR','INR','PKR','EGP','USD','EUR','GBP'];if(/^[A-Z]{3}$/.test(d.c)&&!MONEY.includes(d.c))MONEY.unshift(d.c);
  const SOURCES=['Meta ads (Facebook and Instagram)','Google ads (with YouTube)','Other channels'];
  // One card is one question. A card can hold a few small fields. Field: name in the answer, kind, label, then the hint or the choices.
  const CARDS=[
-  ['Your business','',[['Name','text','Business name','e.g. Example Gym'],['Website','text','Website or Instagram page','e.g. examplegym.com or @examplegym']]],
-  ['What service or product do you offer?','',[['We offer','text','Services or products, and who they are for','e.g. Gym membership and personal training for women'],['Areas','text','Areas you serve','e.g. JLT and Dubai Marina']]],
-  ['Which enquiries are a waste of your time?','People who contact you but never become customers.',[['Not useful','text','','e.g. job seekers, people who want it free, other cities']]],
-  ['What do you want from your ads?','Choose all that fit.',[['Main goal','many','',['Messages, calls or forms','Bookings','Online sales','Visits to my place','App installs','More people know my brand'],'Something else']]],
-  ['How do customers contact you?','Choose all that fit.',[['Contact','many','',['WhatsApp','Phone call','Website form','Form inside the ad','Instagram message','Facebook message','Live chat','Email','Online booking','Online shop','Visit'],'Something else']]],
-  ['Where do your enquiries come from now?','About how much comes from each? A good guess is fine.',[['Sources','share','',SOURCES]]],
-  [`How many people contacted you from ${dates}?`,'From everywhere, not only from ads. A good guess is fine.',[['New enquiries','number','New enquiries or orders','e.g. 60'],['Became customers','number','How many of them became paying customers','e.g. 12']]],
-  ['How fast do you usually answer?','',[['Reply time','one','',['Within 1 hour','The same day','The next day','Later']]]],
-  ['About money','Only for this check. Skip what you do not want to share.',[['Ad budget','money','Ad budget per month now, all platforms together','e.g. 5000'],['Customer worth','money','What one customer usually pays you','e.g. 1500'],['Most per enquiry','money','The most you want to pay for one enquiry','e.g. 80']]],
-  ...doubts.map(q=>[`“${q}”: when somebody does this, is it a real enquiry or sale for you?`,'',[[`Real result? "${q}"`,'one','',['Yes','No',NO]]]]),
-  ['Did anything change in these dates?','',[['Changed','many','',['Nothing','Website','Phone or WhatsApp number','Offer or price'],'Something else']]]];
+  ['Your business','',[['Name','text','Business name',''],['Website','text','Website','']]],
+  ['What service or product do you offer?','',[['We offer','text','','e.g. Gym membership'],['Areas','text','In which areas?','e.g. Dubai Marina']]],
+  ['Which enquiries are a waste of your time?','',[['Not useful','text','','e.g. job seekers']]],
+  ['What do you want from your ads?','',[['Main goal','many','',['Messages, calls or forms','Bookings','Online sales','Visits to my place','App installs','More people know my brand'],'Something else?']]],
+  ['How do customers contact you?','',[['Contact','many','',['WhatsApp','Phone call','Website form','Form inside the ad','Instagram or Facebook message','Email','Online shop','Visit'],'Something else?']]],
+  ['Where do your enquiries come from now?','',[['Sources','share','',SOURCES]]],
+  [`Your enquiries, ${dates}`,'',[['New enquiries','number','How many people contacted you?',''],['Became customers','number','How many became customers?','']]],
+  ['How fast do you answer?','',[['Reply time','one','',['Within 1 hour','The same day','The next day','Later']]]],
+  ['Money','',[['Ad budget','money','Ad budget per month',''],['Customer worth','money','What one customer usually pays','']]],
+  ...doubts.map(q=>[`“${q}”: is this a real enquiry or sale for you?`,'',[[`Real result? "${q}"`,'one','',['Yes','No',NO]]]]),
+  ['Did anything change in these dates?','',[['Changed','text','','e.g. new website in October']]]];
  const make=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},all=[],money=[];let n=0,k=0;
  const input=(label,hint,max,digits)=>{const i=make('input');i.type='text';i.placeholder=hint;i.maxLength=max;i.setAttribute('aria-label',label);if(digits){i.inputMode='numeric';i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'')}}return i};
  const pick=(type,name,v)=>{const l=make('label'),i=make('input');i.type=type;i.name=name;i.value=v;l.append(i,make('span',v));return [l,i]};
@@ -33,11 +33,11 @@
    else if(kind==='money'){const i=input(say,opts,9,true),s=make('select'),r=make('div','','money');s.setAttribute('aria-label','Currency');for(const m of MONEY){const o=make('option',m);o.value=m;s.append(o)}s.value=MONEY.includes(d.c)?d.c:'AED';s.onchange=()=>{for(const x of money)x.value=s.value};money.push(s);r.append(s,i);f.append(r);all.push([key,()=>i.value?`${s.value} ${i.value}`:''])}
    else if(kind==='share'){const chosen=[],sum=make('p','','sum'),count=()=>{const t=chosen.reduce((x,[,s])=>x+(Number(s.value)||0),0);sum.textContent=t?t>100?`Together: ${t}%. That is more than 100%.`:`Together: ${t}%${t<100?`, ${100-t}% left`:''}`:''};
     const row=(v,to)=>{const r=make('label','','share'),s=make('select');s.setAttribute('aria-label',`${v}, how much`);for(const [val,say] of [['','0%'],...[5,10,20,30,40,50,60,70,80,90,100].map(p=>[String(p),p+'%']),['some','Not sure']]){const x=make('option',say);x.value=val;s.append(x)}s.onchange=()=>{s.className=s.value?'on':'';count()};r.append(make('span',v),s);to.append(r);chosen.push([v,s])};
-    for(const v of opts)row(v,f);const more=input('Which other channels','Which other channels? (optional)',80);more.className='more';f.append(more,sum);all.push([key,()=>[...chosen.filter(([,s])=>s.value).map(([v,s])=>v+(s.value==='some'?'':` ${s.value}%`)),...(clean(more.value,80)?[`Other (${clean(more.value,80)})`]:[])].join(', ')])}
-   else{const o=make('div','','opts'),boxes=[];for(const v of opts){const [l,i]=pick(kind==='one'?'radio':'checkbox',id,v);i.onchange=()=>{if(kind==='many'&&i.checked)for(const b of boxes)if(b!==i&&(b.value==='Nothing')!==(v==='Nothing'))b.checked=false};o.append(l);boxes.push(i)}f.append(o);let w=null;if(other){w=input(`${q} ${other}`,key==='Changed'?'What, and when? (optional)':`${other}? (optional)`,80);w.className='more';f.append(w)}
-    all.push([key,()=>{const p=boxes.filter(b=>b.checked).map(b=>b.value),t=w?clean(w.value,80):'';if(t&&p[0]!=='Nothing')p.push(`Other (${t})`);return p.join(', ')}])}}
+    for(const v of opts)row(v,f);const more=input('Which other channels','Which other channels?',80);more.className='more';f.append(more,sum);all.push([key,()=>[...chosen.filter(([,s])=>s.value).map(([v,s])=>v+(s.value==='some'?'':` ${s.value}%`)),...(clean(more.value,80)?[`Other (${clean(more.value,80)})`]:[])].join(', ')])}
+   else{const o=make('div','','opts'),boxes=[];for(const v of opts){const [l,i]=pick(kind==='one'?'radio':'checkbox',id,v);o.append(l);boxes.push(i)}f.append(o);let w=null;if(other){w=input(`${q} ${other}`,other,80);w.className='more';f.append(w)}
+    all.push([key,()=>{const p=boxes.filter(b=>b.checked).map(b=>b.value),t=w?clean(w.value,80):'';if(t)p.push(`Other (${t})`);return p.join(', ')}])}}
   $('questions').append(f)}
- $('dates').textContent=`${n} questions, about 3 minutes. Skip what you do not know.`;$('form').hidden=false;$('form').oninput=()=>{$('say').textContent=''};
+ $('dates').textContent='About 3 minutes. Skip what you do not know.';$('form').hidden=false;$('form').oninput=()=>{$('say').textContent=''};
  const text=()=>{const l=all.map(([k,get])=>[k,get()]).filter(([,v])=>v&&v!==NO);if(!l.length){$('say').textContent='Please answer at least one question.';return null}const name=l.find(([k])=>k==='Name')?.[1]||clean(d.n,80)||'-';return [`MRKTR check: ${name}`,`Dates: ${d.f} to ${d.t}`,...l.filter(([k])=>k!=='Name').map(([k,v])=>`${k}: ${v}`)].join('\n')};
  $('form').onsubmit=e=>{e.preventDefault();const t=text();if(t)location.href='https://wa.me/?text='+encodeURIComponent(t)};
  $('copy').onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);$('say').textContent='Copied. Now paste it in our chat.'}catch{$('say').textContent='Copying did not work. Please use the WhatsApp button.'}};
