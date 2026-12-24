@@ -9,7 +9,7 @@
  const endpoint='https://script.google.com/macros/s/AKfycbznTqXAqrhQmcOWYjykE7MHXZHh8O1F76K2xVh5N1q9PEQ4N25kVgaiWLU7YucblYI/exec';
  function toggleOther(){const show=select.value==='other';extra.hidden=!show;extra.disabled=!show;extra.required=show;if(!show)extra.value='';}
  select.addEventListener('change',toggleOther);toggleOther();
- function resetButton(){btn.disabled=false;if(btnText)btnText.textContent='Send enquiry';}
+ function resetButton(){btn.disabled=false;if(btnText)btnText.textContent='Get a reply from Niyaz';}
  form.addEventListener('submit',async event=>{
   event.preventDefault();status.textContent='';
   if(!form.checkValidity()){form.reportValidity();return;}
