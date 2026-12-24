@@ -21,10 +21,9 @@
   [`Your enquiries, ${dates}`,'',[['New enquiries','number','How many people contacted you?',''],['Became customers','number','How many became customers?','']]],
   ['How fast do you answer?','',[['Reply time','one','',['Within 1 hour','The same day','The next day','Later']]]],
   ['Money','',[['Ad budget','money','Ad budget per month',''],['Customer worth','money','What one customer usually pays','']]],
-  ['Which of these accounts do you have?','Just tap. Please do not send any password.',[['Tools','many','',['Google Analytics (GA4)','Google Tag Manager','Google Search Console','Meta Events Manager (Pixel)','None of these','Not sure']]]],
   ...doubts.map(q=>[`“${q}”: is this a real enquiry or sale for you?`,'',[[`Real result? "${q}"`,'one','',['Yes','No',NO]]]]),
   ['Did anything change in these dates?','',[['Changed','text','','e.g. new website in October']]]];
- const make=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},all=[],money=[];let n=0,k=0;
+ const make=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},all=[],money=[];let n=0,k=0,site=null,asked=false;
  const input=(label,hint,max,digits)=>{const i=make('input');i.type='text';i.placeholder=hint;i.maxLength=max;i.setAttribute('aria-label',label);if(digits){i.inputMode='numeric';i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'')}}return i};
  const pick=(type,name,v)=>{const l=make('label'),i=make('input');i.type=type;i.name=name;i.value=v;l.append(i,make('span',v));return [l,i]};
  for(const [q,note,fields] of CARDS){const f=make('fieldset');f.append(make('legend',`${++n}. ${q}`));if(note)f.append(make('p',note));
@@ -37,9 +36,10 @@
     for(const v of opts)row(v,f);const more=input('Which other channels','Which other channels?',80);more.className='more';f.append(more,sum);all.push([key,()=>[...chosen.filter(([,s])=>s.value).map(([v,s])=>v+(s.value==='some'?'':` ${s.value}%`)),...(clean(more.value,80)?[`Other (${clean(more.value,80)})`]:[])].join(', ')])}
    else{const o=make('div','','opts'),boxes=[];for(const v of opts){const [l,i]=pick(kind==='one'?'radio':'checkbox',id,v);o.append(l);boxes.push(i)}f.append(o);let w=null;if(other){w=input(`${q} ${other}`,other,80);w.className='more';f.append(w)}
     all.push([key,()=>{const p=boxes.filter(b=>b.checked).map(b=>b.value),t=w?clean(w.value,80):'';if(t)p.push(`Other (${t})`);return p.join(', ')}])}}
-  $('questions').append(f)}
+  $('questions').append(f);if(n===1)site=f.querySelectorAll?.('input')[1]}
  $('dates').textContent='About 3 minutes. Skip what you do not know.';$('form').hidden=false;$('form').oninput=()=>{$('say').textContent=''};
- const text=()=>{const l=all.map(([k,get])=>[k,get()]).filter(([,v])=>v&&v!==NO);if(!l.length){$('say').textContent='Please answer at least one question.';return null}const name=l.find(([k])=>k==='Name')?.[1]||clean(d.n,80)||'-';return [`MRKTR check: ${name}`,`Dates: ${d.f} to ${d.t}`,...l.filter(([k])=>k!=='Name').map(([k,v])=>`${k}: ${v}`)].join('\n')};
+ // The website is the one answer the audit always needs, so it is asked for once more. A second press sends without it.
+ const text=()=>{const l=all.map(([k,get])=>[k,get()]).filter(([,v])=>v&&v!==NO);if(!l.length){$('say').textContent='Please answer at least one question.';return null}if(site&&!site.value.trim()&&!asked){asked=true;$('say').textContent='Please add your website. No website? Press the button again.';site.focus();return null}const name=l.find(([k])=>k==='Name')?.[1]||clean(d.n,80)||'-';return [`MRKTR check: ${name}`,`Dates: ${d.f} to ${d.t}`,...l.filter(([k])=>k!=='Name').map(([k,v])=>`${k}: ${v}`)].join('\n')};
  $('form').onsubmit=e=>{e.preventDefault();const t=text();if(t)location.href='https://wa.me/?text='+encodeURIComponent(t)};
  $('copy').onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);$('say').textContent='Copied. Now paste it in our chat.'}catch{$('say').textContent='Copying did not work. Please use the WhatsApp button.'}};
 })();
