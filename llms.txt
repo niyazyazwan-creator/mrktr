@@ -1,28 +1,41 @@
 # MRKTR | Niyaz Yazwan
 
-> Official portfolio of Niyaz Yazwan, a Dubai-based performance marketer and digital marketing strategist specializing in Google Ads and Meta Ads.
+> Niyaz Yazwan, known as Niyaz the MRKTR, is an independent performance marketer and digital marketing strategist in Dubai, UAE. MRKTR is the name of the consultancy. Clients work directly with Niyaz. MRKTR is not an agency.
 
-## Official website and professional profile
+- Main work: Google Ads, Meta Ads, conversion tracking, advertising account audits
+- Also: SEO and AI search (GEO, AEO), YouTube Ads, TikTok Ads, ChatGPT Ads, websites, branding, photo and video
+- Area: Dubai and the United Arab Emirates
+- Experience: 12 years in performance marketing
+- Fees: depend on the scope and are agreed before work starts. Advertising spend is separate.
+- Contact: hello@niyazmrktr.com, +971 56 783 7871 (phone and WhatsApp)
 
-- [MRKTR](https://niyazmrktr.com/): Portfolio and services.
-- [Niyaz Yazwan](https://niyazmrktr.com/niyaz-yazwan/): Professional profile.
+## Profile
 
-## Marketing services
+- [MRKTR](https://niyazmrktr.com/): Homepage and enquiry form
+- [Niyaz Yazwan](https://niyazmrktr.com/niyaz-yazwan/): Professional profile
+- [LinkedIn](https://www.linkedin.com/in/niyazyazwan)
+- [Instagram](https://www.instagram.com/niyazmarketer/)
 
-- [Advertising Account Audit in Dubai | Niyaz Yazwan](https://niyazmrktr.com/advertising-account-audit-dubai/)
-- [ChatGPT Ads & AI Advertising Consultant in Dubai | Niyaz Yazwan](https://niyazmrktr.com/chatgpt-ai-advertising-dubai/)
-- [Creative & Digital Services in Dubai | Niyaz Yazwan](https://niyazmrktr.com/creative-digital-services-dubai/)
-- [Digital Marketing Strategist in Dubai | Niyaz Yazwan](https://niyazmrktr.com/digital-marketing-strategist-dubai/)
-- [Google Ads Expert in Dubai | Niyaz Yazwan](https://niyazmrktr.com/google-ads-dubai/)
-- [Marketing Analytics & Attribution in Dubai | Niyaz Yazwan](https://niyazmrktr.com/marketing-analytics-dubai/)
-- [Meta Ads Expert in Dubai | Niyaz Yazwan](https://niyazmrktr.com/meta-ads-dubai/)
-- [Performance Marketing Expert in Dubai | Niyaz Yazwan](https://niyazmrktr.com/performance-marketing-dubai/)
-- [SEO, GEO & AEO Expert in Dubai | Niyaz Yazwan](https://niyazmrktr.com/seo-geo-aeo-dubai/)
-- [TikTok Ads Expert in Dubai | Niyaz Yazwan](https://niyazmrktr.com/tiktok-ads-dubai/)
-- [YouTube Ads Expert in Dubai | Niyaz Yazwan](https://niyazmrktr.com/youtube-ads-dubai/)
+## Services in Dubai
 
-## Optional
+- [Google Ads](https://niyazmrktr.com/google-ads-dubai/): Search and Performance Max campaigns for people who are already looking.
+- [Meta Ads](https://niyazmrktr.com/meta-ads-dubai/): Facebook and Instagram campaigns, creative testing and lead quality.
+- [Performance marketing](https://niyazmrktr.com/performance-marketing-dubai/): One plan and one budget across all paid channels.
+- [Advertising account audit](https://niyazmrktr.com/advertising-account-audit-dubai/): An independent look at where your ad budget goes.
+- [Marketing analytics & attribution](https://niyazmrktr.com/marketing-analytics-dubai/): GA4, Tag Manager and conversion tracking you can trust.
+- [Digital marketing strategy](https://niyazmrktr.com/digital-marketing-strategist-dubai/): Channels, budget and priorities before the first campaign.
+- [SEO & AI search](https://niyazmrktr.com/seo-geo-aeo-dubai/): Be easier to find on Google and in AI answers.
+- [YouTube Ads](https://niyazmrktr.com/youtube-ads-dubai/): Video campaigns planned around enquiries, not only views.
+- [TikTok Ads](https://niyazmrktr.com/tiktok-ads-dubai/): Short-form creative testing with measured results.
+- [ChatGPT Ads](https://niyazmrktr.com/chatgpt-ai-advertising-dubai/): Careful first tests in a new advertising channel.
+- [Creative & digital services](https://niyazmrktr.com/creative-digital-services-dubai/): Websites, branding, photo and video for your campaigns.
 
-- [MRKTR Lab](https://niyazmrktr.com/lab/): Free marketing guides and toolkits.
-- [Instagram @niyazmarketer](https://www.instagram.com/niyazmarketer/): Official marketing Instagram.
-- [Sitemap](https://niyazmrktr.com/sitemap.xml): Published page URLs.
+## Free guides
+
+- [MRKTR Lab](https://niyazmrktr.com/lab/): All free marketing guides
+- [GA4 setup checklist](https://niyazmrktr.com/lab/ga4-setup-checklist/)
+- [Google Ads negative keyword list](https://niyazmrktr.com/lab/google-ads-negative-keywords-list/)
+- [Google Search Console starter guide](https://niyazmrktr.com/lab/google-search-console-guide/)
+- [Lead quality scorecard](https://niyazmrktr.com/lab/lead-quality-scorecard/)
+- [Meta Ads creative refresh calendar](https://niyazmrktr.com/lab/meta-ads-creative-refresh-calendar/)
+- [UTM builder guide](https://niyazmrktr.com/lab/utm-builder-guide/)
