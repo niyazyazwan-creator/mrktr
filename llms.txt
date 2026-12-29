@@ -40,3 +40,8 @@
 - [Lead quality scorecard](https://niyazmrktr.com/lab/lead-quality-scorecard/)
 - [Meta Ads creative refresh calendar](https://niyazmrktr.com/lab/meta-ads-creative-refresh-calendar/)
 - [UTM builder guide](https://niyazmrktr.com/lab/utm-builder-guide/)
+
+## Blog
+
+- [MRKTR Blog](https://niyazmrktr.com/blog/): One question answered in each post, by Niyaz Yazwan
+- [Is Google AI Max sending your clicks to the wrong page?](https://niyazmrktr.com/blog/is-google-ai-max-sending-your-clicks-to-the-wrong-page/): Google AI Max can send a click to a different page of your website than the one you chose, because Final URL expansion is on by default. If that page is wrong…

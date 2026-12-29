@@ -1,0 +1,11 @@
+[
+ {
+  "slug": "is-google-ai-max-sending-your-clicks-to-the-wrong-page",
+  "title": "Is Google AI Max sending your clicks to the wrong page?",
+  "answer": "Google AI Max can send a click to a different page of your website than the one you chose, because Final URL expansion is on by default. If that page is wrong for a buyer, you pay for a click that cannot become an enquiry. Check the search terms report, then exclude those pages or turn it off.",
+  "topic": "audit",
+  "published": "2026-12-30T00:21:33+04:00",
+  "modified": "2026-12-30T00:21:33+04:00",
+  "image": "/blog/is-google-ai-max-sending-your-clicks-to-the-wrong-page/20261230002133.jpg"
+ }
+]
