@@ -7,8 +7,8 @@ const grid=root.querySelector('.s35-grid'), counter=root.querySelector('.s35-cou
 const dots=[...root.querySelectorAll('.s35-page')], popup=root.querySelector('#s52-glass');
 const popupTitle=popup.querySelector('.s52-glass-title'),popupDesc=popup.querySelector('.s52-glass-desc');
 const services=[
- ['Google Ads','assets/services/google-ads.webp','High-intent search campaigns for qualified leads and stronger sales.'],
- ['Meta Ads','assets/services/meta-ads.webp','Audience-led campaigns across Facebook and Instagram, built to convert.'],
+ ['Google Ads','assets/services/google-ads.webp','Find where your Google Ads money leaks, and fix it.'],
+ ['Meta Ads','assets/services/meta-ads.webp','Find where your Facebook and Instagram budget leaks, and fix it.'],
  ['TikTok Ads','assets/services/tiktok-ads.webp','Creative short-form campaigns that reach and inspire relevant audiences.'],
  ['SEO','assets/services-v35/seo.svg','Technical, content and local search optimization to earn visibility.'],
  ['GEO / AI Search','assets/services-v35/geo.svg','Help your business surface in AI-powered search and answer engines.'],
@@ -25,9 +25,9 @@ const services=[
  ['AI Automation','assets/services-v35/automation.svg','Reduce repetitive tasks with connected AI-enabled workflows.']
 ];
 const details=[
-[['Search campaign setup','Keyword and negative keyword research','Conversion tracking','Ongoing optimisation'],'Reach people actively searching for your services.'],
-[['Creative testing','Audience and retargeting strategy','Lead form optimisation','Pixel and CAPI planning'],'Generate relevant enquiries across Facebook and Instagram.'],
-[['Short-form creative strategy','Audience testing','Campaign setup','Performance reporting'],'Reach new audiences with relevant video content.'],
+[['Search terms and wasted spend','Keywords and negative keywords','Conversion tracking','Prioritised fix plan'],'Reach people actively searching for your services.'],
+[['Creative and audience check','Lead quality','Pixel and CAPI check','Prioritised fix plan'],'Generate relevant enquiries across Facebook and Instagram.'],
+[['Short-form creative strategy','Audience testing','Campaign review','Performance check'],'Reach new audiences with relevant video content.'],
 [['Technical SEO audit','Keyword research','On-page optimisation','Local search strategy'],'Improve organic visibility and qualified traffic.'],
 [['AI search visibility audit','Entity and content strategy','Structured data recommendations'],'Improve discoverability in AI-powered search.'],
 [['Responsive design','Landing pages','Performance optimisation','Enquiry integration'],'Turn website visits into meaningful enquiries.'],
@@ -36,7 +36,7 @@ const details=[
 [['Video campaign strategy','Audience targeting','Creative testing','Measurement'],'Reach relevant viewers and measure their response.'],
 [['Channel readiness assessment','Creative concepts','Measurement planning'],'Explore conversational advertising where available.'],
 [['Workflow audit','Tool selection','Practical implementation'],'Reduce manual effort in everyday marketing.'],
-[['B2B audience strategy','Campaign setup','Lead generation','Reporting'],'Reach relevant business decision-makers.'],
+[['B2B audience strategy','Campaign review','Lead quality','Prioritised fix plan'],'Reach relevant business decision-makers.'],
 [['Brand positioning','Visual identity direction','Messaging'],'Build a consistent, recognisable brand.'],
 [['Concept development','AI-assisted production','Editing and review'],'Produce distinctive video concepts efficiently.'],
 [['GA4 and GTM setup','Conversion tracking','Attribution review','Dashboards'],'Understand which marketing activities drive results.'],
