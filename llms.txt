@@ -2,7 +2,7 @@
 
 > Niyaz Yazwan, known as Niyaz the MRKTR, is an independent performance marketer and digital marketing strategist in Dubai, UAE. MRKTR is the name of the consultancy. Clients work directly with Niyaz. MRKTR is not an agency.
 
-- Main work: Google Ads, Meta Ads, conversion tracking, advertising account audits
+- Main work: finding where marketing money and leads are leaking, with a prioritised fix plan (Google Ads, Meta Ads, website, SEO, AI visibility, tracking, lead follow-up)
 - Also: SEO and AI search (GEO, AEO), YouTube Ads, TikTok Ads, ChatGPT Ads, websites, branding, photo and video
 - Area: Dubai and the United Arab Emirates
 - Experience: 12 years in performance marketing
@@ -21,7 +21,7 @@
 - [Google Ads](https://niyazmrktr.com/google-ads-dubai/): Search and Performance Max campaigns for people who are already looking.
 - [Meta Ads](https://niyazmrktr.com/meta-ads-dubai/): Facebook and Instagram campaigns, creative testing and lead quality.
 - [Performance marketing](https://niyazmrktr.com/performance-marketing-dubai/): One plan and one budget across all paid channels.
-- [Advertising account audit](https://niyazmrktr.com/advertising-account-audit-dubai/): An independent look at where your ad budget goes.
+- [Marketing leakage audit](https://niyazmrktr.com/advertising-account-audit-dubai/): The outside check that shows where money and leads are leaking.
 - [Marketing analytics & attribution](https://niyazmrktr.com/marketing-analytics-dubai/): GA4, Tag Manager and conversion tracking you can trust.
 - [Digital marketing strategy](https://niyazmrktr.com/digital-marketing-strategist-dubai/): Channels, budget and priorities before the first campaign.
 - [SEO & AI search](https://niyazmrktr.com/seo-geo-aeo-dubai/): Be easier to find on Google and in AI answers.
@@ -32,6 +32,7 @@
 
 ## Free guides
 
+- [KFC marketing strategy explained](https://niyazmrktr.com/lab/kfc-marketing-strategies/)
 - [MRKTR Lab](https://niyazmrktr.com/lab/): All free marketing guides
 - [GA4 setup checklist](https://niyazmrktr.com/lab/ga4-setup-checklist/)
 - [Google Ads negative keyword list](https://niyazmrktr.com/lab/google-ads-negative-keywords-list/)
